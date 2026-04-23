@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacie mSAYAD</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g50:#f0faf5;--g100:#d4f0e3;--g200:#a8dfc6;--g400:#3cba7a;
+  --g600:#1a8a52;--g800:#0d5c34;--g900:#072e1a;
+  --gold:#c9a84c;--gold-l:#fdf3dc;
+  --red:#e53e3e;--red-l:#fff5f5;
+  --orange:#dd6b20;--orange-l:#fffaf0;
+  --white:#fff;--bg:#f5f8f6;
+  --s50:#f8fafb;--s100:#edf0ee;--s200:#d8dedd;
+  --s400:#8a9e96;--s600:#4a6259;--s800:#1c2a24;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --font-ar:'Noto Sans Arabic',sans-serif;
+  --r:10px;--rl:16px;--rx:22px;
+  --sh:0 4px 20px rgba(13,92,52,.09);
+  --shm:0 12px 40px rgba(13,92,52,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--s800);}
+body.ar{font-family:var(--font-ar);direction:rtl;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+/* LANG BAR */
+.lang-bar{background:var(--g900);padding:8px 2rem;display:flex;align-items:center;justify-content:space-between;}
+.lang-right{display:flex;gap:6px;}
+.lang-btn{padding:4px 13px;border-radius:50px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.65);font-size:12px;font-weight:500;cursor:pointer;transition:.2s;}
+.lang-btn.active,.lang-btn:hover{background:var(--g400);color:#fff;border-color:transparent;}
+.lang-info{font-size:12px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:12px;}
+.lang-info a{color:rgba(255,255,255,.6);transition:.2s;}
+.lang-info a:hover{color:#fff;}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1.5px solid var(--s100);position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(13,92,52,.06);}
+.nav-wrap{max-width:1280px;margin:0 auto;padding:0 2rem;height:72px;display:flex;align-items:center;gap:1.5rem;}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.logo-box{width:44px;height:44px;background:linear-gradient(135deg,var(--g600),var(--g400));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;}
+.logo-txt b{font-size:16px;font-weight:800;color:var(--g800);display:block;line-height:1.2;}
+.logo-txt span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--s400);}
+.nav-search{flex:1;position:relative;}
+.nav-search input{width:100%;padding:10px 16px 10px 44px;border:1.5px solid var(--s200);border-radius:50px;font-family:inherit;font-size:14px;background:var(--s50);outline:none;transition:.2s;}
+body.ar .nav-search input{padding:10px 44px 10px 16px;}
+.nav-search input:focus{border-color:var(--g400);background:#fff;box-shadow:0 0 0 3px rgba(60,186,122,.1);}
+.srch-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--s400);pointer-events:none;}
+body.ar .srch-ico{left:auto;right:15px;}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.nav-icon{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--s200);background:transparent;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:.2s;}
+.nav-icon:hover{background:var(--g50);border-color:var(--g200);}
+.cart-btn{position:relative;padding:10px 22px;background:var(--g600);color:#fff;border:none;border-radius:50px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;transition:.2s;}
+.cart-btn:hover{background:var(--g800);}
+.cart-badge{position:absolute;top:-6px;right:-6px;width:21px;height:21px;background:var(--gold);color:#fff;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+
+/* CAT NAV */
+.cat-nav{background:var(--white);border-bottom:1px solid var(--s100);padding:0 2rem;overflow-x:auto;}
+.cat-nav-inner{max-width:1280px;margin:0 auto;display:flex;gap:4px;height:46px;align-items:center;}
+.cat-tab{padding:6px 16px;border-radius:50px;font-size:13px;font-weight:500;color:var(--s600);border:none;background:transparent;cursor:pointer;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:6px;}
+.cat-tab:hover{background:var(--g50);color:var(--g600);}
+.cat-tab.active{background:var(--g600);color:#fff;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--g800) 0%,#1d7c4a 55%,#2aaa6a 100%);padding:4.5rem 2rem;overflow:hidden;position:relative;}
+.hbg{position:absolute;border-radius:50%;background:rgba(255,255,255,.04);}
+.hero-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:center;position:relative;z-index:1;}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);color:#a8e6c5;padding:5px 14px;border-radius:50px;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero h1{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:800;color:#fff;line-height:1.18;margin-bottom:1rem;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:1.8rem;max-width:430px;}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-w{padding:13px 26px;border-radius:50px;background:#fff;color:var(--g800);font-weight:700;font-size:14px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.2s;}
+.btn-w:hover{background:var(--gold-l);transform:translateY(-1px);}
+.btn-ow{padding:12px 22px;border-radius:50px;background:transparent;color:#fff;font-weight:600;font-size:14px;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.2s;}
+.btn-ow:hover{background:rgba(255,255,255,.1);}
+.hero-info-box{background:rgba(255,255,255,.11);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:var(--rx);padding:1.8rem;}
+.hib-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;}
+.hib-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.hib-row:last-child{border-bottom:none;}
+.hib-icon{font-size:20px;flex-shrink:0;}
+.hib-txt{font-size:13px;color:rgba(255,255,255,.8);line-height:1.5;}
+.hib-txt b{color:#fff;display:block;}
+
+/* TRUST */
+.trust{background:var(--gold);padding:11px 2rem;}
+.trust-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--g800);}
+
+/* SECTION */
+.section{padding:3.5rem 2rem;}
+.section.bg-alt{background:var(--s50);}
+.sec-wrap{max-width:1280px;margin:0 auto;}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.8rem;}
+.sec-lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--g400);font-weight:700;margin-bottom:4px;}
+.sec-ttl{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:800;color:var(--s800);}
+.see-all{font-size:13px;font-weight:600;color:var(--g600);display:flex;align-items:center;gap:4px;}
+.see-all:hover{color:var(--g800);}
+
+/* PRODUCTS GRID */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.prod-card{background:var(--white);border:1.5px solid var(--s100);border-radius:var(--rl);overflow:hidden;transition:.28s;position:relative;cursor:pointer;}
+.prod-card:hover{box-shadow:var(--shm);transform:translateY(-5px);border-color:var(--g200);}
+.prod-badge{position:absolute;top:10px;left:10px;padding:4px 11px;border-radius:50px;font-size:11px;font-weight:700;z-index:1;}
+body.ar .prod-badge{left:auto;right:10px;}
+.pb-promo{background:#fee2e2;color:#b91c1c;}
+.pb-new{background:var(--g50);color:var(--g800);}
+.pb-best{background:var(--gold-l);color:#7c5c10;}
+.prod-img{height:195px;background:var(--s50);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--s100);overflow:hidden;position:relative;}
+.prod-img img{width:100%;height:100%;object-fit:contain;padding:12px;}
+.prod-img .emoji-fallback{font-size:5rem;}
+.stock-chip{position:absolute;bottom:8px;right:8px;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;}
+body.ar .stock-chip{right:auto;left:8px;}
+.chip-ok{background:var(--g50);color:var(--g600);}
+.chip-low{background:var(--orange-l);color:var(--orange);}
+.chip-out{background:var(--red-l);color:var(--red);}
+.prod-body{padding:1rem 1.1rem 1.2rem;}
+.prod-brand-lbl{font-size:11px;color:var(--s400);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.prod-name{font-size:14px;font-weight:700;color:var(--s800);margin-bottom:3px;line-height:1.4;}
+.prod-desc{font-size:12px;color:var(--s400);margin-bottom:10px;line-height:1.55;}
+.stars{display:flex;gap:1px;font-size:12px;margin-bottom:10px;}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.price-block{}
+.price-now{font-size:18px;font-weight:800;color:var(--g800);}
+.price-old{font-size:12px;color:var(--s400);text-decoration:line-through;}
+.add-btn{width:40px;height:40px;background:var(--g600);color:#fff;border:none;border-radius:50%;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;}
+.add-btn:hover:not(:disabled){background:var(--g800);transform:scale(1.1);}
+.add-btn:disabled{background:var(--s200);cursor:not-allowed;font-size:14px;}
+.add-btn.added{background:var(--gold);}
+
+/* PROMO */
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.promo-card{border-radius:var(--rx);padding:2.2rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;overflow:hidden;}
+.pc-dark{background:var(--g800);}
+.pc-gold{background:var(--gold);}
+.pc-text h3{font-size:1.35rem;font-weight:800;margin-bottom:8px;}
+.pc-dark .pc-text h3{color:#fff;}
+.pc-gold .pc-text h3{color:var(--g800);}
+.pc-text p{font-size:13px;line-height:1.7;margin-bottom:1.2rem;}
+.pc-dark .pc-text p{color:rgba(255,255,255,.65);}
+.pc-gold .pc-text p{color:rgba(13,92,52,.7);}
+.pc-emoji{font-size:4.5rem;flex-shrink:0;}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.why-card{background:var(--white);border:1.5px solid var(--s100);border-radius:var(--rl);padding:1.6rem;transition:.2s;}
+.why-card:hover{box-shadow:var(--sh);}
+.why-icon{width:50px;height:50px;border-radius:13px;background:var(--g50);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:.9rem;}
+.why-card h3{font-size:14px;font-weight:700;margin-bottom:5px;}
+.why-card p{font-size:13px;color:var(--s400);line-height:1.7;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.contact-info-card{background:var(--g800);border-radius:var(--rl);padding:2rem;color:#fff;}
+.contact-info-card h3{font-size:18px;font-weight:700;margin-bottom:1.5rem;color:#fff;}
+.contact-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.contact-row:last-child{border-bottom:none;}
+.ci-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.ci-text .label{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.ci-text .value{font-size:14px;font-weight:600;color:#fff;}
+.ci-text .value a{color:var(--g400);}
+.contact-form-card{background:var(--white);border:1.5px solid var(--s100);border-radius:var(--rl);padding:2rem;}
+.contact-form-card h3{font-size:18px;font-weight:700;margin-bottom:1.5rem;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--s600);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--s200);border-radius:var(--r);font-family:inherit;font-size:14px;outline:none;transition:.2s;background:#fff;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--g400);box-shadow:0 0 0 3px rgba(60,186,122,.1);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.form-required{color:var(--red);margin-left:3px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.submit-btn{width:100%;padding:14px;background:var(--g600);color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:4px;}
+.submit-btn:hover{background:var(--g800);}
+.form-note{font-size:12px;color:var(--s400);margin-top:8px;text-align:center;}
+
+/* CART DRAWER */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:400;}
+.overlay.open{display:block;}
+.drawer{position:fixed;top:0;right:0;width:400px;height:100vh;background:#fff;z-index:500;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+body.ar .drawer{right:auto;left:0;transform:translateX(-100%);}
+.drawer.open{transform:translateX(0);}
+.drw-head{padding:1.3rem 1.5rem;border-bottom:1px solid var(--s100);display:flex;align-items:center;justify-content:space-between;}
+.drw-head h2{font-size:17px;font-weight:700;}
+.drw-close{width:34px;height:34px;border-radius:50%;background:var(--s100);border:none;font-size:18px;cursor:pointer;transition:.2s;}
+.drw-close:hover{background:var(--s200);}
+.drw-body{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--s100);}
+.ci-thumb{width:58px;height:58px;border-radius:10px;background:var(--s100);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden;border:1px solid var(--s200);}
+.ci-thumb img{width:100%;height:100%;object-fit:contain;}
+.ci-info{flex:1;}
+.ci-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+.ci-price{font-size:14px;font-weight:700;color:var(--g600);}
+.ci-qty-row{display:flex;align-items:center;gap:10px;margin-top:7px;}
+.qbtn{width:28px;height:28px;border-radius:50%;background:var(--s100);border:none;font-size:16px;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;}
+.qbtn:hover{background:var(--g100);}
+.qnum{font-size:14px;font-weight:700;min-width:22px;text-align:center;}
+.ci-remove{width:28px;height:28px;border-radius:50%;background:var(--red-l);border:none;color:var(--red);font-size:14px;cursor:pointer;margin-left:auto;}
+.drw-foot{padding:1.3rem 1.5rem;border-top:1px solid var(--s100);}
+.del-info{background:var(--g50);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--g600);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.totals-block{margin-bottom:14px;}
+.total-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;}
+.total-row.grand{border-top:2px solid var(--s100);margin-top:8px;padding-top:10px;}
+.total-row.grand span:first-child{font-size:15px;font-weight:700;}
+.total-row.grand span:last-child{font-size:20px;font-weight:800;color:var(--g800);}
+.checkout-btn{width:100%;padding:14px;background:var(--g600);color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;}
+.checkout-btn:hover{background:var(--g800);}
+.empty-cart{text-align:center;padding:3.5rem 1rem;color:var(--s400);}
+.empty-cart div{font-size:3.5rem;margin-bottom:1rem;}
+
+/* CHECKOUT MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:600;align-items:center;justify-content:center;padding:1rem;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:var(--rx);padding:2rem;width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shm);}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--s100);}
+.modal-hd h2{font-size:18px;font-weight:700;}
+.modal-close{width:34px;height:34px;border-radius:50%;background:var(--s100);border:none;font-size:18px;cursor:pointer;}
+.modal-section-title{font-size:13px;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:1px;margin:16px 0 10px;display:flex;align-items:center;gap:6px;}
+.order-summary{background:var(--s50);border-radius:var(--r);padding:12px 14px;margin-bottom:16px;}
+.os-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;}
+.os-row.total{border-top:1.5px solid var(--s200);margin-top:8px;padding-top:8px;font-weight:700;font-size:15px;}
+.req-note{font-size:12px;color:var(--red);margin-bottom:12px;}
+
+/* FOOTER */
+footer{background:var(--g800);color:rgba(255,255,255,.7);}
+.ft-grid{max-width:1280px;margin:0 auto;padding:2.5rem 2rem 1.5rem;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:2rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.ft-brand p{font-size:13px;line-height:1.85;max-width:260px;margin:1rem 0;}
+.ft-col h4{color:#fff;font-size:12px;font-weight:700;margin-bottom:1rem;text-transform:uppercase;letter-spacing:1.5px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.ft-col ul a{color:rgba(255,255,255,.6);font-size:13px;transition:.2s;}
+.ft-col ul a:hover{color:#fff;}
+.ft-contact p{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.ft-bottom{max-width:1280px;margin:0 auto;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+.ft-bottom a{color:rgba(255,255,255,.4);margin-left:1.2rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--g800);color:#fff;padding:11px 22px;border-radius:50px;font-size:14px;font-weight:600;box-shadow:var(--shm);opacity:0;pointer-events:none;transition:opacity .3s;z-index:2000;white-space:nowrap;}
+.toast.show{opacity:1;}
+
+/* SUCCESS SCREEN */
+.success-screen{text-align:center;padding:2rem 1rem;}
+.success-screen .big-check{font-size:5rem;margin-bottom:1rem;}
+.success-screen h3{font-size:22px;font-weight:700;color:var(--g800);margin-bottom:.5rem;}
+.success-screen p{color:var(--s400);font-size:14px;line-height:1.7;}
+
+@media(max-width:768px){
+  .hero-inner,.promo-grid,.contact-grid,.ft-grid{grid-template-columns:1fr;}
+  .form-row-2{grid-template-columns:1fr;}
+  .drawer{width:100%;}
+  .hero-info-box{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <div class="lang-info">
+    <span id="lb-phone">📞 <a href="tel:+213XXX">+213 XXX XXX XXX</a></span>
+    <span id="lb-hours">🕐 Lun–Sam 8h–20h</span>
+  </div>
+  <div class="lang-right">
+    <button class="lang-btn active" onclick="setLang('fr')">🇫🇷 FR</button>
+    <button class="lang-btn" onclick="setLang('ar')">🇩🇿 AR</button>
+    <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-wrap">
+    <div class="logo">
+      <div class="logo-box">🌿</div>
+      <div class="logo-txt"><b>Pharmacie mSAYAD</b><span data-t="tagline">Votre santé en ligne</span></div>
+    </div>
+    <div class="nav-search">
+      <svg class="srch-ico" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-inp" placeholder="Rechercher un produit…" oninput="handleSearch(this.value)">
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon" onclick="scrollContact()">📞</button>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 <span data-t="cart">Panier</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- CAT NAV -->
+<div class="cat-nav">
+  <div class="cat-nav-inner" id="cat-nav-inner"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hbg" style="width:500px;height:500px;top:-120px;right:-100px;"></div>
+  <div class="hbg" style="width:280px;height:280px;bottom:-60px;left:15%;"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill" data-t="hero-pill">⚡ Livraison rapide — Alger & wilayas</div>
+      <h1 data-t="hero-h1">Votre pharmacie,<br>à portée de <em>clic</em></h1>
+      <p class="hero-sub" data-t="hero-sub">Parapharmacie, vitamines et matériel médical — commandés en ligne, livrés chez vous en toute sécurité.</p>
+      <div class="hero-actions">
+        <button class="btn-w" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})" data-t="hero-cta1">🛍️ Faire mes achats</button>
+        <button class="btn-ow" onclick="scrollContact()" data-t="hero-cta2">📞 Nous contacter</button>
+      </div>
+    </div>
+    <div class="hero-info-box">
+      <div class="hib-title">🏥 <span data-t="our-pharmacy">Notre pharmacie</span></div>
+      <div class="hib-row"><div class="hib-icon">📍</div><div class="hib-txt"><b id="info-addr">Alger, Algérie</b><span data-t="our-addr">Rue Didouche Mourad, Alger Centre</span></div></div>
+      <div class="hib-row"><div class="hib-icon">📞</div><div class="hib-txt"><b id="info-tel">+213 XXX XXX XXX</b><span data-t="call-us">Appelez-nous</span></div></div>
+      <div class="hib-row"><div class="hib-icon">🕐</div><div class="hib-txt"><b id="info-hours">Lun–Sam : 8h – 20h</b><span data-t="hours-label">Horaires d'ouverture</span></div></div>
+      <div class="hib-row"><div class="hib-icon">🚚</div><div class="hib-txt"><b id="info-delivery">200 DA — Gratuit dès 2000 DA</b><span data-t="delivery-label">Frais de livraison</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-inner">
+    <span class="trust-item">✅ <span data-t="trust1">Livraison gratuite dès 2000 DA</span></span>
+    <span class="trust-item">⚡ <span data-t="trust2">Expédition en 24h</span></span>
+    <span class="trust-item">🔒 <span data-t="trust3">Paiement sécurisé</span></span>
+    <span class="trust-item">👨‍⚕️ <span data-t="trust4">Conseil pharmacien gratuit</span></span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" id="products-section">
+  <div class="sec-wrap">
+    <div class="sec-hd">
+      <div>
+        <p class="sec-lbl" data-t="prod-lbl">Nos produits</p>
+        <h2 class="sec-ttl" id="prod-section-title" data-t="prod-title">Produits populaires</h2>
+      </div>
+      <button class="see-all" onclick="resetFilter()" id="reset-filter-btn" style="display:none" data-t="see-all2">← Tout voir</button>
+    </div>
+    <div class="prod-grid" id="prod-grid"></div>
+    <div id="no-results" style="display:none;text-align:center;padding:3rem;color:var(--s400);">
+      <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+      <p data-t="no-results">Aucun produit trouvé.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO -->
+<div class="section bg-alt">
+  <div class="sec-wrap">
+    <div class="promo-grid">
+      <div class="promo-card pc-dark">
+        <div class="pc-text">
+          <h3 data-t="promo-a-h">Ordonnance en ligne</h3>
+          <p data-t="promo-a-p">Envoyez votre ordonnance par photo et recevez vos produits directement à domicile.</p>
+          <button class="btn-w" style="font-size:13px;padding:10px 22px;" onclick="scrollContact()" data-t="promo-a-btn">Envoyer une ordonnance</button>
+        </div>
+        <div class="pc-emoji">📋</div>
+      </div>
+      <div class="promo-card pc-gold">
+        <div class="pc-text">
+          <h3 data-t="promo-b-h">−20% Parapharmacie</h3>
+          <p data-t="promo-b-p">Profitez de nos offres spéciales sur tout le rayon soins et cosmétiques ce mois-ci.</p>
+          <button class="btn-w" style="font-size:13px;padding:10px 22px;background:var(--g800);color:#fff;" onclick="filterByCat('para')" data-t="promo-b-btn">Voir les offres</button>
+        </div>
+        <div class="pc-emoji">🎁</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<div class="section">
+  <div class="sec-wrap">
+    <div class="sec-hd"><div><p class="sec-lbl" data-t="why-lbl">Pourquoi nous</p><h2 class="sec-ttl" data-t="why-ttl">La santé, en toute confiance</h2></div></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🛡️</div><h3 data-t="why1-h">Produits certifiés</h3><p data-t="why1-p">Tous nos produits sont authentiques, issus de circuits pharmaceutiques officiels.</p></div>
+      <div class="why-card"><div class="why-icon">🚚</div><h3 data-t="why2-h">Livraison rapide</h3><p data-t="why2-p">Livraison à domicile sous 24h à Alger et wilayas environnantes.</p></div>
+      <div class="why-card"><div class="why-icon">👨‍⚕️</div><h3 data-t="why3-h">Conseil expert</h3><p data-t="why3-p">Nos pharmaciens répondent à vos questions par chat ou téléphone.</p></div>
+      <div class="why-card"><div class="why-icon">💳</div><h3 data-t="why4-h">Paiement flexible</h3><p data-t="why4-p">Paiement en ligne sécurisé ou à la livraison selon votre préférence.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section bg-alt" id="contact-section">
+  <div class="sec-wrap">
+    <div class="sec-hd"><div><p class="sec-lbl" data-t="contact-lbl">Contact</p><h2 class="sec-ttl" data-t="contact-ttl">Nous contacter</h2></div></div>
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3 data-t="find-us">Retrouvez-nous</h3>
+        <div class="contact-row"><div class="ci-icon">📍</div><div class="ci-text"><div class="label" data-t="address">Adresse</div><div class="value" id="c-addr">Rue Didouche Mourad, Alger Centre</div></div></div>
+        <div class="contact-row"><div class="ci-icon">📞</div><div class="ci-text"><div class="label" data-t="phone">Téléphone</div><div class="value"><a href="tel:+" id="c-tel">+213 XXX XXX XXX</a></div></div></div>
+        <div class="contact-row"><div class="ci-icon">📱</div><div class="ci-text"><div class="label">WhatsApp</div><div class="value"><a id="c-whatsapp" href="#">+213 7X XXX XXXX</a></div></div></div>
+        <div class="contact-row"><div class="ci-icon">✉️</div><div class="ci-text"><div class="label">Email</div><div class="value"><a id="c-email">contact@pharmacie-msayad.dz</a></div></div></div>
+        <div class="contact-row"><div class="ci-icon">🕐</div><div class="ci-text"><div class="label" data-t="hours">Horaires</div><div class="value" id="c-hours">Lun–Sam : 8h00 – 20h00</div></div></div>
+        <div class="contact-row"><div class="ci-icon">🚚</div><div class="ci-text"><div class="label" data-t="delivery">Livraison</div><div class="value" id="c-delivery">200 DA — Gratuit dès 2000 DA</div></div></div>
+        <div style="margin-top:1.5rem;">
+          <a id="fb-link" href="https://web.facebook.com/people/Pharmacie-mSAYAD/61567036868716" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;padding:10px 18px;border-radius:50px;font-size:13px;font-weight:600;transition:.2s;">
+            📘 Notre page Facebook
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3 data-t="contact-form-h">Envoyez-nous un message</h3>
+        <p class="req-note" data-t="req-note">* Champs obligatoires</p>
+        <div id="contact-form">
+          <div class="form-row-2">
+            <div class="form-group"><label data-t="f-firstname">Prénom <span class="form-required">*</span></label><input type="text" id="f-first" placeholder="Votre prénom" required></div>
+            <div class="form-group"><label data-t="f-lastname">Nom <span class="form-required">*</span></label><input type="text" id="f-last" placeholder="Votre nom" required></div>
+          </div>
+          <div class="form-group"><label data-t="f-phone">Téléphone <span class="form-required">*</span></label><input type="tel" id="f-phone" placeholder="ex: 0550 123 456" required></div>
+          <div class="form-group"><label data-t="f-subject">Objet de la demande</label>
+            <select id="f-subject">
+              <option data-t="f-subj1">Demande d'information produit</option>
+              <option data-t="f-subj2">Envoi d'ordonnance</option>
+              <option data-t="f-subj3">Question sur une commande</option>
+              <option data-t="f-subj4">Disponibilité d'un médicament</option>
+              <option data-t="f-subj5">Autre</option>
+            </select>
+          </div>
+          <div class="form-group"><label data-t="f-message">Message <span class="form-required">*</span></label><textarea id="f-message" placeholder="Décrivez votre demande…" required></textarea></div>
+          <button class="submit-btn" onclick="submitContact()" data-t="f-send">📨 Envoyer le message</button>
+          <p class="form-note" data-t="f-note">Nous vous répondrons dans les plus brefs délais par téléphone.</p>
+        </div>
+        <div id="contact-success" style="display:none;text-align:center;padding:2rem 1rem;">
+          <div style="font-size:4rem;margin-bottom:1rem;">✅</div>
+          <h3 style="font-size:18px;font-weight:700;color:var(--g800);margin-bottom:.5rem;" data-t="success-h">Message envoyé !</h3>
+          <p style="color:var(--s400);font-size:14px;" data-t="success-p">Nous vous contacterons rapidement au numéro indiqué.</p>
+          <button style="margin-top:1.5rem;padding:10px 22px;background:var(--g600);color:#fff;border:none;border-radius:50px;cursor:pointer;font-weight:600;" onclick="resetContactForm()">Nouveau message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="logo"><div class="logo-box">🌿</div><div class="logo-txt"><b style="color:#fff;">Pharmacie mSAYAD</b><span data-t="tagline">Votre santé en ligne</span></div></div>
+      <p data-t="footer-about">Votre pharmacie de confiance à Alger. Commandez vos produits de santé en ligne, livrés rapidement chez vous.</p>
+    </div>
+    <div class="ft-col">
+      <h4 data-t="footer-nav">Navigation</h4>
+      <ul>
+        <li><a href="#" data-t="footer-home">Accueil</a></li>
+        <li><a href="#products-section" data-t="footer-para">Parapharmacie</a></li>
+        <li><a href="#products-section" data-t="footer-vit">Vitamines</a></li>
+        <li><a href="#products-section" data-t="footer-mat">Matériel médical</a></li>
+        <li><a href="#contact-section" data-t="footer-contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4 data-t="footer-services">Services</h4>
+      <ul>
+        <li><a href="#" data-t="footer-ordo">Envoi ordonnance</a></li>
+        <li><a href="#" data-t="footer-delivery2">Livraison à domicile</a></li>
+        <li><a href="#" data-t="footer-conseil">Conseil pharmacien</a></li>
+        <li><a href="pharmacie_msayad_admin.html" target="_blank" style="color:rgba(255,255,255,.3)">⚙️ Administration</a></li>
+      </ul>
+    </div>
+    <div class="ft-col ft-contact">
+      <h4 data-t="footer-contact-h">Contact</h4>
+      <p>📍 <span id="ft-addr">Alger, Algérie</span></p>
+      <p>📞 <span id="ft-tel">+213 XXX XXX XXX</span></p>
+      <p>✉️ <span id="ft-email">contact@pharmacie-msayad.dz</span></p>
+      <p>🕐 <span id="ft-hours">Lun–Sam : 8h – 20h</span></p>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 Pharmacie mSAYAD</span>
+    <div><a href="#" data-t="footer-legal">Mentions légales</a><a href="#" data-t="footer-privacy">Confidentialité</a></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drw-head">
+    <h2>🛒 <span data-t="cart-title">Mon panier</span></h2>
+    <button class="drw-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drw-body" id="drw-body"></div>
+  <div class="drw-foot" id="drw-foot" style="display:none">
+    <div class="del-info">🚚 <span id="del-info-txt">Frais de livraison: 200 DA</span></div>
+    <div class="totals-block">
+      <div class="total-row"><span data-t="subtotal">Sous-total</span><span id="cart-sub">0 DA</span></div>
+      <div class="total-row"><span data-t="delivery-fee">Livraison</span><span id="cart-del">200 DA</span></div>
+      <div class="total-row grand"><span data-t="total">Total</span><span id="cart-grand">200 DA</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()" data-t="checkout">Passer la commande →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-bg" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-hd"><h2 data-t="checkout-title">Finaliser la commande</h2><button class="modal-close" onclick="closeCheckout()">✕</button></div>
+    <div id="checkout-form">
+      <div class="modal-section-title">👤 <span data-t="your-info">Vos informations</span></div>
+      <p class="req-note" data-t="req-note">* Champs obligatoires</p>
+      <div class="form-row-2">
+        <div class="form-group"><label data-t="f-firstname">Prénom <span class="form-required">*</span></label><input type="text" id="co-first" placeholder="Prénom" required></div>
+        <div class="form-group"><label data-t="f-lastname">Nom <span class="form-required">*</span></label><input type="text" id="co-last" placeholder="Nom" required></div>
+      </div>
+      <div class="form-group"><label data-t="f-phone">Téléphone <span class="form-required">*</span></label><input type="tel" id="co-phone" placeholder="0550 123 456" required></div>
+      <div class="form-group"><label data-t="f-address">Adresse de livraison <span class="form-required">*</span></label><input type="text" id="co-address" placeholder="Rue, quartier, ville…" required></div>
+      <div class="form-group"><label data-t="f-note">Note pour le livreur (optionnel)</label><textarea id="co-note" placeholder="Indications supplémentaires…" style="min-height:65px;"></textarea></div>
+      <div class="modal-section-title">📋 <span data-t="order-summary">Récapitulatif</span></div>
+      <div class="order-summary" id="checkout-summary"></div>
+      <button class="submit-btn" onclick="placeOrder()" data-t="confirm-order">✅ Confirmer la commande</button>
+    </div>
+    <div id="order-success" style="display:none;">
+      <div class="success-screen">
+        <div class="big-check">🎉</div>
+        <h3 data-t="order-placed">Commande confirmée !</h3>
+        <p data-t="order-placed-p">Votre commande a été reçue. Nous vous appellerons au numéro indiqué pour confirmer la livraison.</p>
+        <p id="order-id-display" style="margin-top:.8rem;font-weight:700;color:var(--g600);font-size:15px;"></p>
+        <button style="margin-top:1.5rem;padding:12px 26px;background:var(--g600);color:#fff;border:none;border-radius:50px;cursor:pointer;font-size:15px;font-weight:700;" onclick="closeCheckout()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── TRANSLATIONS ─── */
+const T={
+fr:{tagline:'Votre santé en ligne','hero-pill':'⚡ Livraison rapide — Alger & wilayas','hero-h1':'Votre pharmacie,<br>à portée de <em>clic</em>','hero-sub':'Parapharmacie, vitamines et matériel médical — commandés en ligne, livrés chez vous en toute sécurité.','hero-cta1':'🛍️ Faire mes achats','hero-cta2':'📞 Nous contacter','our-pharmacy':'Notre pharmacie','our-addr':'Rue Didouche Mourad','call-us':'Appelez-nous','hours-label':'Horaires d\'ouverture','delivery-label':'Frais de livraison',trust1:'Livraison gratuite dès 2000 DA',trust2:'Expédition en 24h',trust3:'Paiement sécurisé',trust4:'Conseil pharmacien gratuit','prod-lbl':'Nos produits','prod-title':'Produits populaires','see-all2':'← Tout voir',cart:'Panier','no-results':'Aucun produit trouvé.','promo-a-h':'Ordonnance en ligne','promo-a-p':'Envoyez votre ordonnance par photo et recevez vos produits directement à domicile.','promo-a-btn':'Envoyer une ordonnance','promo-b-h':'−20% Parapharmacie','promo-b-p':'Profitez de nos offres spéciales sur tout le rayon soins et cosmétiques.','promo-b-btn':'Voir les offres','why-lbl':'Pourquoi nous','why-ttl':'La santé, en toute confiance','why1-h':'Produits certifiés','why1-p':'Tous nos produits sont authentiques, issus de circuits officiels.','why2-h':'Livraison rapide','why2-p':'Livraison à domicile sous 24h à Alger et wilayas.','why3-h':'Conseil expert','why3-p':'Nos pharmaciens répondent à vos questions par chat ou téléphone.','why4-h':'Paiement flexible','why4-p':'En ligne sécurisé ou à la livraison.','contact-lbl':'Contact','contact-ttl':'Nous contacter','find-us':'Retrouvez-nous',address:'Adresse',phone:'Téléphone',hours:'Horaires',delivery:'Livraison','contact-form-h':'Envoyez-nous un message','req-note':'* Champs obligatoires','f-firstname':'Prénom *','f-lastname':'Nom *','f-phone':'Téléphone *','f-subject':'Objet de la demande','f-subj1':'Demande d\'information produit','f-subj2':'Envoi d\'ordonnance','f-subj3':'Question sur une commande','f-subj4':'Disponibilité médicament','f-subj5':'Autre','f-message':'Message *','f-send':'📨 Envoyer le message','f-note':'Nous vous répondrons dans les plus brefs délais par téléphone.','success-h':'Message envoyé !','success-p':'Nous vous contacterons rapidement au numéro indiqué.','footer-about':'Votre pharmacie de confiance à Alger.','footer-nav':'Navigation','footer-home':'Accueil','footer-para':'Parapharmacie','footer-vit':'Vitamines','footer-mat':'Matériel médical','footer-contact':'Contact','footer-services':'Services','footer-ordo':'Envoi ordonnance','footer-delivery2':'Livraison à domicile','footer-conseil':'Conseil pharmacien','footer-contact-h':'Contact','footer-legal':'Mentions légales','footer-privacy':'Confidentialité','cart-title':'Mon panier',subtotal:'Sous-total','delivery-fee':'Livraison',total:'Total',checkout:'Passer la commande →','checkout-title':'Finaliser la commande','your-info':'Vos informations','f-address':'Adresse de livraison *','f-note2':'Note pour le livreur','order-summary':'Récapitulatif','confirm-order':'✅ Confirmer la commande','order-placed':'Commande confirmée !','order-placed-p':'Votre commande a été reçue. Nous vous appellerons pour confirmer la livraison.',
+cats:['Tous','Parapharmacie','Vitamines','Matériel médical','Soins peau','Bébé & Maman','Hygiène','Sport'],
+catIds:['all','para','vit','mat','skin','baby','hygiene','sport'],
+outOfStock:'Rupture de stock',lowStock:'Stock faible',inStock:'Disponible',
+},
+ar:{tagline:'صحتك على الإنترنت','hero-pill':'⚡ توصيل سريع — الجزائر','hero-h1':'صيدليتك،<br>بنقرة <em>واحدة</em>','hero-sub':'مستحضرات التجميل، الفيتامينات والمعدات الطبية — طلب عبر الإنترنت، توصيل آمن.','hero-cta1':'🛍️ تسوّق الآن','hero-cta2':'📞 اتصل بنا','our-pharmacy':'صيدليتنا','our-addr':'شارع ديدوش مراد','call-us':'اتصل بنا','hours-label':'ساعات العمل','delivery-label':'رسوم التوصيل',trust1:'توصيل مجاني من 2000 دج',trust2:'شحن خلال 24 ساعة',trust3:'دفع آمن',trust4:'استشارة صيدلي مجانية','prod-lbl':'منتجاتنا','prod-title':'المنتجات الأكثر مبيعاً','see-all2':'← عرض الكل',cart:'السلة','no-results':'لا توجد منتجات.','promo-a-h':'وصفة طبية إلكترونية','promo-a-p':'أرسل صورة وصفتك واستلم منتجاتك في المنزل.','promo-a-btn':'إرسال الوصفة','promo-b-h':'خصم 20% تجميل','promo-b-p':'استفد من عروضنا الخاصة.','promo-b-btn':'عرض العروض','why-lbl':'لماذا نحن','why-ttl':'الصحة بثقة','why1-h':'منتجات معتمدة','why1-p':'جميع منتجاتنا أصلية.','why2-h':'توصيل سريع','why2-p':'توصيل خلال 24 ساعة.','why3-h':'خبرة صيدلانية','why3-p':'صيادلتنا في خدمتكم.','why4-h':'دفع مرن','why4-p':'إلكتروني أو عند التسليم.','contact-lbl':'اتصل بنا','contact-ttl':'تواصل معنا','find-us':'جدنا',address:'العنوان',phone:'الهاتف',hours:'ساعات العمل',delivery:'التوصيل','contact-form-h':'أرسل رسالة','req-note':'* حقول إلزامية','f-firstname':'الاسم الأول *','f-lastname':'اللقب *','f-phone':'الهاتف *','f-subject':'موضوع الطلب','f-subj1':'استفسار عن منتج','f-subj2':'إرسال وصفة طبية','f-subj3':'استفسار عن طلب','f-subj4':'توفر دواء','f-subj5':'أخرى','f-message':'الرسالة *','f-send':'📨 إرسال الرسالة','f-note':'سنرد عليك في أقرب وقت ممكن.','success-h':'تم الإرسال!','success-p':'سنتواصل معك على الرقم المذكور.','footer-about':'صيدليتك الموثوقة في الجزائر.','footer-nav':'التنقل','footer-home':'الرئيسية','footer-para':'مستحضرات','footer-vit':'فيتامينات','footer-mat':'معدات','footer-contact':'اتصل بنا','footer-services':'خدمات','footer-ordo':'إرسال وصفة','footer-delivery2':'توصيل منزلي','footer-conseil':'استشارة صيدلي','footer-contact-h':'تواصل','footer-legal':'شروط قانونية','footer-privacy':'الخصوصية','cart-title':'سلة التسوق',subtotal:'المجموع الفرعي','delivery-fee':'التوصيل',total:'المجموع',checkout:'إتمام الطلب ←','checkout-title':'إتمام الطلب','your-info':'معلوماتك','f-address':'عنوان التوصيل *','f-note2':'ملاحظة للساعي','order-summary':'ملخص الطلب','confirm-order':'✅ تأكيد الطلب','order-placed':'تم تأكيد الطلب!','order-placed-p':'استلمنا طلبك. سنتصل بك للتأكيد.',
+cats:['الكل','تجميل','فيتامينات','معدات طبية','عناية','الأم والطفل','نظافة','رياضة'],
+catIds:['all','para','vit','mat','skin','baby','hygiene','sport'],
+outOfStock:'نفذ المخزون',lowStock:'مخزون منخفض',inStock:'متوفر',
+},
+en:{tagline:'Your Health Online','hero-pill':'⚡ Fast delivery — Algiers','hero-h1':'Your pharmacy,<br>one <em>click</em> away','hero-sub':'Cosmetics, vitamins and medical equipment — ordered online, delivered safely to your door.','hero-cta1':'🛍️ Shop Now','hero-cta2':'📞 Contact Us','our-pharmacy':'Our pharmacy','our-addr':'Rue Didouche Mourad','call-us':'Call us','hours-label':'Opening hours','delivery-label':'Delivery fees',trust1:'Free delivery from 2000 DA',trust2:'Ships in 24h',trust3:'Secure payment',trust4:'Free pharmacist advice','prod-lbl':'Our products','prod-title':'Popular products','see-all2':'← See all',cart:'Cart','no-results':'No products found.','promo-a-h':'Online prescription','promo-a-p':'Send a photo of your prescription and receive your products at home.','promo-a-btn':'Send prescription','promo-b-h':'−20% Cosmetics','promo-b-p':'Special offers on the entire skincare range.','promo-b-btn':'See offers','why-lbl':'Why us','why-ttl':'Health you can trust','why1-h':'Certified products','why1-p':'All products are authentic from official channels.','why2-h':'Fast delivery','why2-p':'Home delivery within 24h.','why3-h':'Expert advice','why3-p':'Our pharmacists answer your questions.','why4-h':'Flexible payment','why4-p':'Online or cash on delivery.','contact-lbl':'Contact','contact-ttl':'Contact us','find-us':'Find us',address:'Address',phone:'Phone',hours:'Opening hours',delivery:'Delivery','contact-form-h':'Send us a message','req-note':'* Required fields','f-firstname':'First name *','f-lastname':'Last name *','f-phone':'Phone *','f-subject':'Subject','f-subj1':'Product inquiry','f-subj2':'Send prescription','f-subj3':'Order question','f-subj4':'Medication availability','f-subj5':'Other','f-message':'Message *','f-send':'📨 Send message','f-note':'We will reply as soon as possible.','success-h':'Message sent!','success-p':'We will contact you at the number provided.','footer-about':'Your trusted pharmacy in Algiers.','footer-nav':'Navigation','footer-home':'Home','footer-para':'Cosmetics','footer-vit':'Vitamins','footer-mat':'Medical equip.','footer-contact':'Contact','footer-services':'Services','footer-ordo':'Send prescription','footer-delivery2':'Home delivery','footer-conseil':'Pharmacist advice','footer-contact-h':'Contact','footer-legal':'Legal notice','footer-privacy':'Privacy','cart-title':'My cart',subtotal:'Subtotal','delivery-fee':'Delivery',total:'Total',checkout:'Place order →','checkout-title':'Checkout','your-info':'Your information','f-address':'Delivery address *','f-note2':'Note for the delivery','order-summary':'Order summary','confirm-order':'✅ Confirm order','order-placed':'Order confirmed!','order-placed-p':'Your order has been received. We will call you to confirm delivery.',
+cats:['All','Cosmetics','Vitamins','Medical equip.','Skincare','Baby & Mom','Hygiene','Sport'],
+catIds:['all','para','vit','mat','skin','baby','hygiene','sport'],
+outOfStock:'Out of stock',lowStock:'Low stock',inStock:'Available',
+}};
+
+/* ─── STATE ─── */
+let lang='fr';
+let cart=[];
+let products=JSON.parse(localStorage.getItem('msayad_products')||'[]');
+let pharmacieInfo=JSON.parse(localStorage.getItem('msayad_info')||'{}');
+let currentCat='all';
+let deliveryFee=parseInt(pharmacieInfo['ph-delivery']||200);
+let freeDeliveryFrom=parseInt(pharmacieInfo['ph-free-del']||2000);
+
+if(!products.length){
+  products=[
+    {id:1,photo:'',emoji:'🧴',nameF:'Sensibio H2O Micellaire',nameA:'ماء ميسيلار سينسيبيو',nameE:'Sensibio H2O Micellar',brand:'Bioderma',cat:'para',price:1850,old:2200,stock:24,badge:'promo',desc:'Eau micellaire peau sensible 250ml',active:true},
+    {id:2,photo:'',emoji:'☀️',nameF:'Crème solaire SPF 50+',nameA:'كريم الحماية من الشمس',nameE:'Sunscreen SPF 50+',brand:'Avène',cat:'para',price:2100,old:2500,stock:8,badge:'promo',desc:'Protection très haute 50ml',active:true},
+    {id:3,photo:'',emoji:'💊',nameF:'Centrum Multivitamines',nameA:'سنتروم متعدد الفيتامينات',nameE:'Centrum Multivitamins',brand:'Centrum',cat:'vit',price:1200,old:null,stock:45,badge:'new',desc:'30 comprimés adultes',active:true},
+    {id:4,photo:'',emoji:'🌿',nameF:'Vitamine C 1000mg Effervescent',nameA:'فيتامين ج 1000مغ',nameE:'Vitamin C 1000mg Effervescent',brand:'Vitamine C',cat:'vit',price:450,old:null,stock:2,badge:null,desc:'20 comprimés effervescents orange',active:true},
+    {id:5,photo:'',emoji:'🩺',nameF:'Tensiomètre automatique Omron',nameA:'جهاز قياس ضغط الدم',nameE:'Omron blood pressure monitor',brand:'Omron',cat:'mat',price:6500,old:7800,stock:0,badge:'promo',desc:'Mesure de bras, 60 mesures mémorisées',active:true},
+    {id:6,photo:'',emoji:'🌡️',nameF:'Thermomètre digital rapide',nameA:'ميزان حرارة رقمي',nameE:'Fast digital thermometer',brand:'Beurer',cat:'mat',price:1800,old:null,stock:15,badge:'new',desc:'Résultat en 10 secondes, waterproof',active:true},
+    {id:7,photo:'',emoji:'💪',nameF:'Omega 3 Premium 1000mg',nameA:'أوميغا 3 بريميوم',nameE:'Omega 3 Premium 1000mg',brand:'Omega 3',cat:'vit',price:980,old:1200,stock:30,badge:'promo',desc:'60 capsules huile de poisson',active:true},
+    {id:8,photo:'',emoji:'🫁',nameF:'Oxymètre de pouls',nameA:'جهاز قياس الأكسجين',nameE:'Pulse oximeter',brand:'Microlife',cat:'mat',price:2400,old:null,stock:6,badge:'best',desc:'Mesure SpO2 & fréquence cardiaque',active:true},
+  ];
+}
+
+/* ─── LANG ─── */
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l==='ar'?'ar':l;
+  document.body.className=l==='ar'?'ar':'';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.includes(l.toUpperCase())));
+  document.getElementById('search-inp').placeholder=l==='ar'?'ابحث عن منتج…':l==='en'?'Search a product…':'Rechercher un produit…';
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k=el.dataset.t;
+    if(T[l][k]!==undefined)el.innerHTML=T[l][k];
+  });
+  renderCatNav();
+  renderProducts();
+  renderCart();
+  loadInfoOnSite();
+}
+
+/* ─── INFO ─── */
+function loadInfoOnSite(){
+  const info=JSON.parse(localStorage.getItem('msayad_info')||'{}');
+  const tel=info['ph-tel1']||'+213 XXX XXX XXX';
+  const tel2=info['ph-tel2']||'+213 7X XXX XXXX';
+  const addr=(info['ph-addr']||'Alger')+(info['ph-wilaya']?', '+info['ph-wilaya']:'');
+  const hours=info['ph-hours']||'Lun–Sam : 8h – 20h';
+  const del=info['ph-delivery']||200;
+  const free=info['ph-free-del']||2000;
+  const delText=lang==='ar'?`${del} دج — مجاني من ${free} دج`:`${del} DA — Gratuit dès ${free} DA`;
+  deliveryFee=parseInt(del);freeDeliveryFrom=parseInt(free);
+  const els=['info-tel','c-tel','ft-tel'];els.forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=tel;});
+  const addrs=['info-addr','c-addr','ft-addr'];addrs.forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=addr;});
+  const hrsEls=['info-hours','c-hours','ft-hours'];hrsEls.forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=hours;});
+  const delEl=document.getElementById('info-delivery');if(delEl)delEl.textContent=delText;
+  const delEl2=document.getElementById('c-delivery');if(delEl2)delEl2.textContent=delText;
+  const wa=document.getElementById('c-whatsapp');if(wa){wa.textContent=tel2;wa.href='https://wa.me/'+tel2.replace(/\D/g,'');}
+  const em=info['ph-email']||'contact@pharmacie-msayad.dz';
+  const emEl=document.getElementById('c-email');if(emEl)emEl.textContent=em;
+  const ftEm=document.getElementById('ft-email');if(ftEm)ftEm.textContent=em;
+  if(info['ph-fb']){const fb=document.getElementById('fb-link');if(fb)fb.href=info['ph-fb'];}
+  const lbPhone=document.getElementById('lb-phone');if(lbPhone)lbPhone.innerHTML=`📞 <a href="tel:${tel}" style="color:rgba(255,255,255,.6)">${tel}</a>`;
+  const lbHours=document.getElementById('lb-hours');if(lbHours)lbHours.textContent='🕐 '+hours;
+}
+
+/* ─── CAT NAV ─── */
+function renderCatNav(){
+  const cats=T[lang].cats;const ids=T[lang].catIds;
+  document.getElementById('cat-nav-inner').innerHTML=cats.map((c,i)=>
+    `<button class="cat-tab${currentCat===ids[i]?' active':''}" onclick="filterByCat('${ids[i]}')">${c}</button>`
+  ).join('');
+}
+
+function filterByCat(catId){
+  currentCat=catId;
+  renderCatNav();
+  renderProducts();
+  document.getElementById('products-section').scrollIntoView({behavior:'smooth'});
+  const resetBtn=document.getElementById('reset-filter-btn');
+  resetBtn.style.display=catId==='all'?'none':'flex';
+}
+function resetFilter(){filterByCat('all');}
+
+/* ─── PRODUCTS ─── */
+function getProdName(p){return lang==='ar'?(p.nameA||p.nameF):lang==='en'?(p.nameE||p.nameF):p.nameF;}
+function renderProducts(searchQ=''){
+  const prods=products.filter(p=>p.active!==false);
+  let items=currentCat==='all'?prods:prods.filter(p=>p.cat===currentCat);
+  if(searchQ){const q=searchQ.toLowerCase();items=items.filter(p=>getProdName(p).toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q));}
+  document.getElementById('no-results').style.display=items.length?'none':'block';
+  document.getElementById('prod-grid').innerHTML=items.map(p=>{
+    const name=getProdName(p);
+    const badgeTxt=p.badge?(p.badge==='promo'?(lang==='ar'?'تخفيض':lang==='en'?'Sale':'Promo'):p.badge==='new'?(lang==='ar'?'جديد':lang==='en'?'New':'Nouveau'):(lang==='ar'?'الأفضل':lang==='en'?'Best':'Bestseller')):'';
+    const stockStatus=p.stock===0?`chip-out" data-s="out`:(p.stock<=5?`chip-low" data-s="low`:`chip-ok`);
+    const stockTxt=p.stock===0?T[lang].outOfStock:(p.stock<=5?T[lang].lowStock:T[lang].inStock);
+    const isOut=p.stock===0;
+    return `<div class="prod-card" onclick="openProductDetail(${p.id})">
+      ${p.badge?`<span class="prod-badge pb-${p.badge}">${badgeTxt}</span>`:''}
+      <div class="prod-img">
+        ${p.photo?`<img src="${p.photo}" alt="${name}">`:`<span class="emoji-fallback">${p.emoji||'💊'}</span>`}
+        <span class="stock-chip ${stockStatus}">${stockTxt}</span>
+      </div>
+      <div class="prod-body">
+        <p class="prod-brand-lbl">${p.brand}</p>
+        <p class="prod-name">${name}</p>
+        <div class="stars">${'⭐'.repeat(5)}</div>
+        <p class="prod-desc">${p.desc||''}</p>
+        <div class="prod-foot">
+          <div class="price-block">
+            <div class="price-now">${p.price.toLocaleString()} DA</div>
+            ${p.old?`<div class="price-old">${p.old.toLocaleString()} DA</div>`:''}
+          </div>
+          <button class="add-btn${isOut?' ':''}" onclick="event.stopPropagation();addToCart(${p.id})" ${isOut?'disabled title="Rupture"':''} title="Ajouter">${isOut?'✕':'+'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function handleSearch(v){renderProducts(v);}
+
+function openProductDetail(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  addToCart(id);
+}
+
+/* ─── CART ─── */
+function getDelivery(){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  return sub>=freeDeliveryFrom?0:deliveryFee;
+}
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  if(!p||p.stock===0)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex){if(ex.qty>=p.stock){showToast('⚠️ Stock limité');return;}ex.qty++;}
+  else cart.push({...p,qty:1});
+  renderCart();
+  const name=getProdName(p);
+  showToast(`✅ ${name} ${lang==='ar'?'أضيف للسلة':lang==='en'?'added to cart':'ajouté au panier'}`);
+  const btn=event&&event.target;if(btn){btn.classList.add('added');setTimeout(()=>btn.classList.remove('added'),600);}
+}
+function changeQty(id,d){
+  const p=products.find(x=>x.id===id);
+  const idx=cart.findIndex(x=>x.id===id);if(idx===-1)return;
+  cart[idx].qty+=d;
+  if(d>0&&p&&cart[idx].qty>p.stock){cart[idx].qty=p.stock;showToast('⚠️ Stock limité');}
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  renderCart();
+}
+function renderCart(){
+  const del=getDelivery();
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const grand=sub+del;
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent=count;
+  document.getElementById('cart-sub').textContent=sub.toLocaleString()+' DA';
+  document.getElementById('cart-del').textContent=del===0?(lang==='ar'?'مجاني':lang==='en'?'Free':'Gratuit'):del.toLocaleString()+' DA';
+  document.getElementById('cart-grand').textContent=grand.toLocaleString()+' DA';
+  const delInfoTxt=sub>=freeDeliveryFrom?
+    (lang==='ar'?'🎉 توصيل مجاني!':lang==='en'?'🎉 Free delivery!':'🎉 Livraison gratuite !'):
+    (lang==='ar'?`🚚 رسوم التوصيل: ${del} دج`:lang==='en'?`🚚 Delivery: ${del} DA`:`🚚 Livraison: ${del} DA`);
+  document.getElementById('del-info-txt').innerHTML=delInfoTxt;
+  const body=document.getElementById('drw-body');
+  const foot=document.getElementById('drw-foot');
+  if(!cart.length){
+    body.innerHTML=`<div class="empty-cart"><div>🛒</div><p>${lang==='ar'?'السلة فارغة':lang==='en'?'Your cart is empty':'Votre panier est vide'}</p></div>`;
+    foot.style.display='none';
+  } else {
+    foot.style.display='block';
+    body.innerHTML=cart.map(i=>`
+      <div class="cart-item">
+        <div class="ci-thumb">${i.photo?`<img src="${i.photo}">`:`<span>${i.emoji||'💊'}</span>`}</div>
+        <div class="ci-info">
+          <p class="ci-name">${getProdName(i)}</p>
+          <p class="ci-price">${(i.price*i.qty).toLocaleString()} DA</p>
+          <div class="ci-qty-row">
+            <button class="qbtn" onclick="changeQty(${i.id},-1)">−</button>
+            <span class="qnum">${i.qty}</span>
+            <button class="qbtn" onclick="changeQty(${i.id},1)">+</button>
+            <button class="ci-remove" onclick="changeQty(${i.id},-${i.qty})">🗑</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+}
+function openCart(){document.getElementById('overlay').classList.add('open');document.getElementById('drawer').classList.add('open');}
+function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('drawer').classList.remove('open');}
+
+/* ─── CHECKOUT ─── */
+function openCheckout(){
+  if(!cart.length)return;
+  document.getElementById('order-success').style.display='none';
+  document.getElementById('checkout-form').style.display='block';
+  // summary
+  const del=getDelivery();
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('checkout-summary').innerHTML=
+    cart.map(i=>`<div class="os-row"><span>${getProdName(i)} ×${i.qty}</span><span>${(i.price*i.qty).toLocaleString()} DA</span></div>`).join('')+
+    `<div class="os-row"><span>${T[lang]['delivery-fee']}</span><span>${del===0?(lang==='ar'?'مجاني':lang==='en'?'Free':'Gratuit'):del.toLocaleString()+' DA'}</span></div>`+
+    `<div class="os-row total"><span>${T[lang].total}</span><span>${(sub+del).toLocaleString()} DA</span></div>`;
+  closeCart();
+  document.getElementById('checkout-modal').classList.add('open');
+}
+function closeCheckout(){document.getElementById('checkout-modal').classList.remove('open');}
+function placeOrder(){
+  const first=document.getElementById('co-first').value.trim();
+  const last=document.getElementById('co-last').value.trim();
+  const phone=document.getElementById('co-phone').value.trim();
+  const addr=document.getElementById('co-address').value.trim();
+  if(!first||!last||!phone||!addr){
+    showToast(lang==='ar'?'⚠️ يرجى ملء جميع الحقول الإلزامية':lang==='en'?'⚠️ Please fill all required fields':'⚠️ Veuillez remplir tous les champs obligatoires');return;
+  }
+  // Save order to localStorage (admin will pick it up)
+  const orders=JSON.parse(localStorage.getItem('msayad_orders')||'[]');
+  const orderId='CMD-'+String(orders.length+1).padStart(3,'0');
+  const now=new Date();
+  const newOrder={
+    id:orderId,
+    name:first+' '+last,
+    phone,address:addr,
+    note:document.getElementById('co-note').value.trim(),
+    items:cart.map(i=>({id:i.id,qty:i.qty})),
+    delivery:getDelivery(),
+    status:'En attente',
+    date:now.toLocaleDateString('fr-FR')+' '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),
+  };
+  orders.push(newOrder);
+  localStorage.setItem('msayad_orders',JSON.stringify(orders));
+  cart=[];renderCart();
+  document.getElementById('order-id-display').textContent=lang==='ar'?`رقم الطلب: ${orderId}`:lang==='en'?`Order ID: ${orderId}`:`N° de commande: ${orderId}`;
+  document.getElementById('checkout-form').style.display='none';
+  document.getElementById('order-success').style.display='block';
+}
+
+/* ─── CONTACT FORM ─── */
+function submitContact(){
+  const first=document.getElementById('f-first').value.trim();
+  const last=document.getElementById('f-last').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const msg=document.getElementById('f-message').value.trim();
+  if(!first||!last||!phone||!msg){
+    showToast(lang==='ar'?'⚠️ يرجى ملء جميع الحقول الإلزامية':lang==='en'?'⚠️ Please fill all required fields':'⚠️ Veuillez remplir tous les champs obligatoires');return;
+  }
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('contact-success').style.display='block';
+}
+function resetContactForm(){
+  document.getElementById('contact-form').style.display='block';
+  document.getElementById('contact-success').style.display='none';
+  ['f-first','f-last','f-phone','f-message'].forEach(id=>document.getElementById(id).value='');
+}
+function scrollContact(){document.getElementById('contact-section').scrollIntoView({behavior:'smooth'});}
+
+/* ─── HELPERS ─── */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// INIT
+loadInfoOnSite();
+setLang('fr');
+</script>
+</body>
+</html>
